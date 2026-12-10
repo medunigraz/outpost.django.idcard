@@ -238,10 +238,9 @@ class EmployeeCard(models.Model):
         sec = card["secondaryFields"]
         back = card["backFields"]
 
-        if org and org.short:
-            card["headerFields"].append(
-                {"key": "oe_short", "label": "OE", "value": org.short}
-            )
+        card["headerFields"].append(
+            {"key": "id", "label": "BEDIENST.-NR.", "value": str(self.person_id)}
+        )
         if self.organization_name:
             sec.append(
                 {
@@ -250,9 +249,6 @@ class EmployeeCard(models.Model):
                     "value": self.organization_label,
                 }
             )
-        sec.append(
-            {"key": "id", "label": "BEDIENSTETENNUMMER", "value": str(self.person_id)}
-        )
 
         back.append({"key": "full_name", "label": "Name", "value": self.full_name})
         for i, o in enumerate(self.organizations):
